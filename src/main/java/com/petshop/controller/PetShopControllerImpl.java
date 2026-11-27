@@ -127,15 +127,6 @@ public class PetShopControllerImpl implements PetShopController {
         if (!orderRepo.saveOrder(newOrder)) {
             throw new PetShopException("Error when saving order");
         }
-
-        // Cập nhật lại kho hàng và trạng thái thú cưng
-        for (OrderLine line : lines) {
-            if (line.getItemType() == ItemType.PET) {
-                petRepo.markAsSold(line.getItemId());
-            } else if (line.getItemType() == ItemType.PRODUCT) {
-                productRepo.deductStock(line.getItemId(), line.getQuantity());
-            }
-        }
     }
 
     @Override

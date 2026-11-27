@@ -23,7 +23,7 @@ public class Product extends SaleItem {
 
     @Override
     public String cannotSellMessage() {
-        return "Insufficient stock available (only \" + stock + \" items remaining)!";
+        return "Insufficient stock available (only " + stock + " items remaining)!";
     }
 
     @Override
