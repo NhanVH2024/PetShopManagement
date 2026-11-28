@@ -22,7 +22,7 @@ public class PosView extends BaseView {
     @Override
     public Region build() {
         petTable.setFixedCellSize(56);
-        petTable.getColumns().addAll(photoCol("Photo", 64, Pet::getPhotoPath), col("Name", 120, Pet::getName), col("Species", 80, Pet::getSpecies), col("Breed", 120, Pet::getBreed), moneyCol("Price", 110, Pet::getPrice));
+        petTable.getColumns().setAll(photoCol("Photo", 64, Pet::getPhotoPath), col("Name", 120, Pet::getName), col("Species", 80, Pet::getSpecies), col("Breed", 120, Pet::getBreed), moneyCol("Price", 110, Pet::getPrice));
         petTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         Button addPet = new Button("🐾 Add Pet to Cart"); addPet.setStyle(BTN_HONEY);
         addPet.disableProperty().bind(petTable.getSelectionModel().selectedItemProperty().isNull());
@@ -30,7 +30,7 @@ public class PosView extends BaseView {
         VBox petBox = new VBox(10, petTable, addPet); VBox.setVgrow(petTable, Priority.ALWAYS); petBox.setPadding(new Insets(10));
 
         prodTable.setFixedCellSize(46);
-        prodTable.getColumns().addAll(col("ID", 45, Product::getId), col("Name", 180, Product::getName), col("Category", 90, Product::getCategory),
+        prodTable.getColumns().setAll(col("ID", 45, Product::getId), col("Name", 180, Product::getName), col("Category", 90, Product::getCategory),
                 styledCol("Stock", 85, Product::getStock, (c, v) -> c.setGraphic(v <= LOW_STOCK ? pill(v + " left", "#FCE8E6", "#B83B3B") : pill(v + " in stock", "#E3F5EA", "#237A4B"))),
                 moneyCol("Price", 110, Product::getPrice));
         prodTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
