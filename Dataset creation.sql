@@ -15,7 +15,6 @@ INSERT INTO employees (name, phone, email, address, username, password, role) VA
 ('Pham Ngoc Han', '0909876543', 'han.pham@petshop.com', 'Di An, Binh Duong', 'staff3', 'pass123', 'SALES_STAFF'),
 ('Vo Quoc Bao', '0912345670', 'bao.vo@petshop.com', 'Binh Thanh District, HCMC', 'staff4', 'pass123', 'SALES_STAFF'),
 ('Do Thuy Linh', '0913456780', 'linh.do@petshop.com', 'Go Vap District, HCMC', 'staff5', 'pass123', 'SALES_STAFF');
-
 -- 3. Seed Customers (15 diverse Vietnamese & International customer profiles)
 INSERT INTO customers (name, phone, email, address) VALUES 
 ('Nguyen Van An', '0911223344', 'an.nguyen@gmail.com', 'Ben Cat, Binh Duong'),
