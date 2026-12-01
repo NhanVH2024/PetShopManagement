@@ -45,6 +45,7 @@ public class PetShopControllerImpl implements PetShopController {
 
     @Override
     public void addPet(Pet pet) {
+        checkManagePermission();
         if (!petRepo.addPet(pet)) {
             throw new PetShopException("Can not add pet");
         }
@@ -52,6 +53,7 @@ public class PetShopControllerImpl implements PetShopController {
 
     @Override
     public void updatePet(Pet pet) {
+        checkManagePermission();
         if (!petRepo.updatePet(pet)) {
             throw new PetShopException("Can not update pet");
         }
@@ -59,7 +61,7 @@ public class PetShopControllerImpl implements PetShopController {
 
     @Override
     public void deletePet(int id) {
-        checkDeletePermission();
+        checkManagePermission();
         if (!petRepo.deletePet(id)) {
             throw new PetShopException("Can not delete pet");
         }
@@ -72,6 +74,7 @@ public class PetShopControllerImpl implements PetShopController {
 
     @Override
     public void addProduct(Product product) {
+        checkManagePermission();
         if (!productRepo.addProduct(product)) {
             throw new PetShopException("Can not add product");
         }
@@ -79,6 +82,7 @@ public class PetShopControllerImpl implements PetShopController {
 
     @Override
     public void updateProduct(Product product) {
+        checkManagePermission();
         if (!productRepo.updateProduct(product)) {
             throw new PetShopException("Can not update product");
         }
@@ -86,7 +90,7 @@ public class PetShopControllerImpl implements PetShopController {
 
     @Override
     public void deleteProduct(int id) {
-        checkDeletePermission();
+        checkManagePermission();
         if (!productRepo.deleteProduct(id)) {
             throw new PetShopException("Can not delete product");
         }
@@ -115,15 +119,24 @@ public class PetShopControllerImpl implements PetShopController {
             throw new PetShopException("Can not find customer's information");
         }
 
-        // Khởi tạo Order
         Order newOrder = new Order(0, LocalDateTime.now(), customer);
 
-        // Lặp qua danh sách giỏ hàng và thêm từng dòng vào Order bằng hàm addOrderLine
+        // Validate every item using OOP Polymorphism before persisting to DB
         for (OrderLine line : lines) {
+            SaleItem item = (line.getItemType() == ItemType.PET)
+                    ? petRepo.getPetById(line.getItemId())
+                    : productRepo.getProductById(line.getItemId());
+
+            if (item == null) {
+                throw new PetShopException("Item no longer exists: " + line.getItemName());
+            }
+            if (!item.canSell(line.getQuantity())) {
+                throw new PetShopException(item.cannotSellMessage());
+            }
+
             newOrder.addOrderLine(line);
         }
 
-        // Lưu Order xuống DB thông qua Repository
         if (!orderRepo.saveOrder(newOrder)) {
             throw new PetShopException("Error when saving order");
         }
@@ -137,10 +150,10 @@ public class PetShopControllerImpl implements PetShopController {
         return orderRepo.getDailyRevenue(startDate, endDate);
     }
 
-    // Hàm phụ (helper) để kiểm tra quyền xóa
-    private void checkDeletePermission() {
+    // Helper method enforcing Manager-only privileges for inventory modifications
+    private void checkManagePermission() {
         if (currentUser == null || !currentUser.canDelete()) {
-            throw new PetShopException("Only the manager can delete");
+            throw new PetShopException("Only the manager can add, update, or delete inventory");
         }
     }
 }
