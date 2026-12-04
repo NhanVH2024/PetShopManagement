@@ -14,7 +14,6 @@ The system supports end-to-end store operations including Point-of-Sale (POS)
 checkout, pet & retail product inventory management, customer registration,
 role-based access control, and daily revenue reporting.
 
-[HIGHLIGHT - CẦN ĐIỀN: Bổ sung thông tin nhóm/môn học nếu giảng viên yêu cầu]
 - Course / Subject : Object-Oriented Programming (OOP)
 - Repository URL   : https://github.com/NhanVH2024/PetShopManagement
 - Team Members     : 1.	Trương Minh Khang – 104240725
@@ -46,8 +45,7 @@ The application connects to a local PostgreSQL database server using Pure JDBC.
 - Database Name        : petshop_db
 - JDBC Connection URL  : jdbc:postgresql://localhost:5432/petshop_db
 - Database Username    : postgres
-- Database Password    : [HIGHLIGHT - CẦN ĐIỀN: Nhập mật khẩu PostgreSQL cục bộ 
-                         của máy bạn vào file DBConnection.java, dòng 11]
+- Database Password    : [Enter your PostgreSQL password into DBConnection.java, line 11]
 
 * Note: If deploying PostgreSQL on a separate LAN machine, update the IP address
   and port in: src/main/java/com/petshop/repository/DBConnection.java
@@ -82,7 +80,7 @@ Step 5: Build and Run the Application
      mvn clean javafx:run
    - Method B (Via NetBeans IDE):
      Right-click the project -> Build with Dependencies -> Right-click file
-     "com.petshop.view.code_ui_o_day_nha.java" -> Run File.
+     "AppLauncher.java" -> Run File.
 
 
 5. USER ACCOUNTS & ROLE PERMISSIONS
