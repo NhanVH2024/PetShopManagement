@@ -29,12 +29,12 @@ public class PetRepository {
                 ));
             }
         } catch (SQLException e) {
-            System.err.println("Lỗi getAvailablePets: " + e.getMessage());
+            System.err.println("Error getAvailablePets: " + e.getMessage());
         }
         return pets;
     }
 
-    // 2. Tìm thú cưng theo ID
+    // 2.find pet base on id
     public Pet getPetById(int id) {
         String sql = "SELECT * FROM pets WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -56,12 +56,12 @@ public class PetRepository {
                 }
             }
         } catch (SQLException e) {
-            System.err.println("Lỗi getPetById: " + e.getMessage());
+            System.err.println("Error getPetById: " + e.getMessage());
         }
         return null;
     }
 
-    // 3. Thêm mới một thú cưng vào database
+    // 3.Add new pet to database
     public boolean addPet(Pet pet) {
         String sql = "INSERT INTO pets (name, price, species, breed, age_in_months, is_available, photo_path) "
                    + "VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -78,12 +78,12 @@ public class PetRepository {
 
             return pstmt.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.err.println("Lỗi addPet: " + e.getMessage());
+            System.err.println("Error addPet: " + e.getMessage());
             return false;
         }
     }
 
-    // 4. Cập nhật trạng thái thú cưng sang Đã bán
+    // 4. Update state of pet to Sold
     public boolean markAsSold(int petId) {
         String sql = "UPDATE pets SET is_available = false WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();

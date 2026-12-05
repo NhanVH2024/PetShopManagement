@@ -1,11 +1,10 @@
 package com.petshop.repository;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    // Đường dẫn kết nối tới database petshop_db chạy trên cổng 5432
+    //link to connect to database petshop_db run on port 5432
     private static final String URL = "jdbc:postgresql://localhost:5432/petshop_db";
     private static final String USER = "postgres";
     private static final String PASSWORD = "Vhnstudent=2024";
@@ -15,13 +14,13 @@ public class DBConnection {
     }
 
     public static void main(String[] args) {
-        System.out.println("Đang kiểm tra kết nối tới PostgreSQL...");
+        System.out.println("Checking connection with PostgreSQL...");
         try (Connection conn = getConnection()) {
             if (conn != null) {
-                System.out.println("Kết nối cơ sở dữ liệu petshop_db thành công rực rỡ!");
+                System.out.println("Connected to database petshop_db succeed!");
             }
         } catch (SQLException e) {
-            System.out.println("Lỗi kết nối: " + e.getMessage());
+            System.out.println("Connection error: " + e.getMessage());
         }
     }
 }
