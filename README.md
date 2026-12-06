@@ -65,7 +65,7 @@ Step 3: Initialize Tables & Seed Sample Data
    2. Open and execute the script "Table Initialize.sql" (located in the root
       project folder) to create the 6 relational tables:
       (customers, employees, pets, products, orders, order_lines).
-   3. Open and execute the script "Petshop sample test.sql" to insert default
+   3. Open and execute the script "Data creation.sql" to insert default
       user accounts, sample pets, products, customers, and historical orders.
 
 Step 4: Configure Database Credentials in Java
